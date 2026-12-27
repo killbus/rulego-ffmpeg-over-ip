@@ -6,6 +6,13 @@ authority for the exact SDK and runtime image digests, ABI ID, lock digest, and
 packaging revision; it is shipped unchanged with the plugin release.
 The compatible formal RuleGo release is `v1.0.0`.
 
+Current host records select the member runtime through `runtime.plugin`.
+The binary sidecar's `abi_manifest_digest` must match that record and the
+runtime's actual embedded ABI manifest; `lock_digest` remains separate release
+provenance. Legacy scalar-runtime records retain their sidecar `lock_digest`
+check. The repository-owned verifier checks the selected runtime's native
+platform, host variant, release and ABI identity before loading the plugin.
+
 CI uses the digest-pinned SDK to build the native Linux amd64 and arm64 plugins
 and their `.sha256` and `.abi.json` sidecars. It then uses the digest-pinned
 runtime to load this plugin alone and verifies that it registers
