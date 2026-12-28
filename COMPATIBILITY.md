@@ -1,10 +1,13 @@
 # Compatibility
 
-The v0.5.2 release consumes the immutable RuleGo Plugin ABI contract in
+The plugin consumes the immutable RuleGo Plugin ABI contract in
 [`plugin-abi-release.json`](plugin-abi-release.json). That record is the single
 authority for the exact SDK and runtime image digests, ABI ID, lock digest, and
 packaging revision; it is shipped unchanged with the plugin release.
-The compatible formal RuleGo release is `v1.0.0`.
+The target formal RuleGo Server release is declared in
+[`compatibility.json`](compatibility.json). The nested
+[`plugin/go.mod`](plugin/go.mod) declares the Core dependency and compiler
+version used by CI; the root client module has separate declarations.
 
 Current host records select the member runtime through `runtime.plugin`.
 The binary sidecar's `abi_manifest_digest` must match that record and the
